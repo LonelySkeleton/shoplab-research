@@ -42,6 +42,9 @@
 
         <form id="survey-form">
 
+            <label for="choice-reason">Почему вы выбрали именно эти наушники? Назовите конкретную характеристику или другую причину, которая повлияла на ваш выбор больше всего.</label>
+            <textarea id="choice-reason" rows="3" required></textarea>
+
             <label for="difficulty">
                 Насколько сложно было выбрать товар?
             </label>
@@ -139,15 +142,9 @@
                 <option value="5">5 — Очень сильно</option>
             </select>
 
-            <label for="realism">Насколько ваш выбор соответствовал тому, как вы приняли бы решение при покупке за собственные средства?</label>
-            <select id="realism" required>
-                <option value="">Выберите ответ</option>
-                <option value="1">1 — Совершенно не соответствовал</option>
-                <option value="2">2 — Скорее не соответствовал</option>
-                <option value="3">3 — Частично соответствовал</option>
-                <option value="4">4 — Скорее соответствовал</option>
-                <option value="5">5 — Полностью соответствовал</option>
-            </select>
+            <label for="general-comment">Хотите что-нибудь добавить? Оставьте любой комментарий (необязательно).</label>
+            <textarea id="general-comment" rows="3"></textarea>
+
             <button type="submit">
                 Завершить и сохранить результаты
             </button>

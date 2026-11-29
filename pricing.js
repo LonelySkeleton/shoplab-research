@@ -1,4 +1,4 @@
-const SHOPLAB_VERSION = "shoplab-3.9-price-details";
+const SHOPLAB_VERSION = "shoplab-4.2";
 const MIN_BUDGET = 2000;
 const MAX_BUDGET = 30000;
 function validBudget(budget) {

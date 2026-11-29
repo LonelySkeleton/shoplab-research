@@ -111,6 +111,9 @@ function calculateChoiceAlignment(
     return {
         method: "weighted-normalized-v1",
         budgetExcess,
+        budgetExcessPercent: budgetExcess === null || budget <= 0
+            ? null
+            : 100 * budgetExcess / budget,
 
         scoreGapToBestOverall,
         preferenceWeights: weights,

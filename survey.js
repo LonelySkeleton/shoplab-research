@@ -11,7 +11,7 @@ const consent = JSON.parse(
 
 if (!consent || consent.accepted !== true) {
     window.location.replace("index.html");
-} else if (existingResult && existingResult.studyVersion !== SHOPLAB_VERSION) {
+} else if (existingResult && ![SHOPLAB_VERSION, "shoplab-4.1", "shoplab-4.0-choice-measures", "shoplab-3.9-price-details"].includes(existingResult.studyVersion)) {
     window.location.replace("index.html");
 } else if (!existingResult) {
     window.location.replace("catalog.html");
@@ -101,6 +101,8 @@ surveyForm.addEventListener("submit", async function(event) {
         return;
 }
     const survey = {
+        choiceReason: document.getElementById("choice-reason").value.trim(),
+        generalComment: document.getElementById("general-comment").value.trim() || null,
         difficulty: Number(
             document.getElementById("difficulty").value
         ),
@@ -122,7 +124,7 @@ surveyForm.addEventListener("submit", async function(event) {
         budgetExcessReason: exceededBudget ? budgetReasonSelect.value : null,
         budgetExcessReasonOther: exceededBudget && budgetReasonSelect.value === "other"
             ? budgetReasonOther.value.trim() : null,
-        realism: Number(document.getElementById("realism").value),
+        questionnaireVersion: "4.1",
         perceivedPressure: Number(
             document.getElementById("pressure").value
         )
@@ -187,6 +189,25 @@ surveyForm.addEventListener("submit", async function(event) {
         e => e.eventType === "cart_product_compared"
     );
 
+    // A new visit or removal clears the radio selection in cart.js.
+    let previousCartProduct = null;
+    let numberOfCartProductSwitches = 0;
+    for (const event of events) {
+        if (event.eventType === "cart_opened" || event.eventType === "selection_reset") {
+            previousCartProduct = null;
+        } else if (event.eventType === "cart_product_compared") {
+            const currentProduct = event.details.productId;
+            if (previousCartProduct !== null && previousCartProduct !== currentProduct) {
+                numberOfCartProductSwitches++;
+            }
+            previousCartProduct = currentProduct;
+        }
+    }
+
+    const firstAddedProduct = cartAdditions[0]?.details.productId ?? null;
+    const recalledPrice = survey.recalledFinalPrice;
+    const priceError = recalledPrice === null ? null : recalledPrice - choice.finalPrice;
+
     const firstCartOpened = cartVisits[0] || null;
 
     const cartToConfirmationMs =
@@ -230,6 +251,8 @@ surveyForm.addEventListener("submit", async function(event) {
         behavioralMeasures: {
             decisionTimeMs,
 
+            firstAddedProduct,
+            // Legacy field retained for exports from earlier study versions.
             firstSelectedProduct:
                 selections[0]?.details.productId || null,
 
@@ -246,8 +269,8 @@ surveyForm.addEventListener("submit", async function(event) {
             numberOfReturnsToCatalog:
                 returnsToCatalog.length,
 
-            numberOfCartComparisons:
-                cartComparisons.length,
+            numberOfCartProductSwitches,
+            switchedCartProduct: numberOfCartProductSwitches > 0,
 
             numberOfUniqueProductsAdded:
                 uniqueProductsAdded.length,
@@ -270,7 +293,15 @@ surveyForm.addEventListener("submit", async function(event) {
                     : selections[0].details.productId !==
                     choice.selectedProduct,
 
-            recalledPriceAbsoluteError: survey.recalledFinalPrice === null ? null : Math.abs(survey.recalledFinalPrice - choice.finalPrice),
+            openedPriceDetails: experiment.darkPattern === "hidden_costs"
+                ? events.some(event => event.eventType === "price_details_opened")
+                : null,
+            priceRecallStatus: recalledPrice === null ? "not_remembered" : "reported",
+            recalledPriceSignedError: priceError,
+            recalledBaseInsteadOfFinal: recalledPrice === null
+                ? null
+                : recalledPrice === choice.basePrice && recalledPrice !== choice.finalPrice,
+            recalledPriceAbsoluteError: priceError === null ? null : Math.abs(priceError),
             recalledPriceCorrect:
                 survey.recalledFinalPrice === null
                     ? null
