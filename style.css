@@ -121,7 +121,7 @@ button, .button, .btn {
 button:hover:not(:disabled), .button:hover, .btn:hover { transform: translateY(-2px); filter: saturate(1.15); box-shadow: 0 10px 24px rgba(0,127,131,.28); }
 button:disabled { opacity: .58; cursor: not-allowed; box-shadow: none; }
 button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--orange); outline-offset: 3px; }
-/* Experimental visual misdirection: only applied by JS in G3/G6/G9 */
+/* Experimental visual misdirection: only applied by JS in G3/G9 */
 .product-card.highlighted {
   border: 4px solid var(--orange);
   background: linear-gradient(180deg, #fff0d9 0%, #fff 42%);

@@ -1,7 +1,5 @@
 
-const experiment = JSON.parse(
-    sessionStorage.getItem("shoplab_experiment") || "null"
-);
+const experiment = getActiveExperiment();
 
 const preferences = JSON.parse(
     sessionStorage.getItem("shoplab_preferences") || "null"

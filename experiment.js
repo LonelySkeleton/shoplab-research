@@ -4,10 +4,6 @@ const experimentalConditions = [
     { group: "G2", load: "low", pattern: "hidden_costs" },
     { group: "G3", load: "low", pattern: "visual_misdirection" },
 
-    { group: "G4", load: "medium", pattern: "neutral" },
-    { group: "G5", load: "medium", pattern: "hidden_costs" },
-    { group: "G6", load: "medium", pattern: "visual_misdirection" },
-
     { group: "G7", load: "high", pattern: "neutral" },
     { group: "G8", load: "high", pattern: "hidden_costs" },
     { group: "G9", load: "high", pattern: "visual_misdirection" }
@@ -25,13 +21,21 @@ function assignExperimentalCondition() {
     return experimentalConditions[randomIndex];
 }
 
-function initializeExperiment() {
-    const existing = sessionStorage.getItem(
-        "shoplab_experiment"
+function getActiveExperiment() {
+    const experiment = JSON.parse(
+        sessionStorage.getItem("shoplab_experiment") || "null"
     );
 
+    return experimentalConditions.some(condition => condition.group === experiment?.group)
+        ? experiment
+        : null;
+}
+
+function initializeExperiment() {
+    const existing = getActiveExperiment();
+
     if (existing) {
-        return JSON.parse(existing);
+        return existing;
     }
 
     const condition = assignExperimentalCondition();

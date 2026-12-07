@@ -1,6 +1,8 @@
 
 const surveyForm = document.getElementById("survey-form");
 
+const experiment = getActiveExperiment();
+
 const existingResult = JSON.parse(
     sessionStorage.getItem("shoplab_result") || "null"
 );
@@ -9,7 +11,7 @@ const consent = JSON.parse(
     sessionStorage.getItem("shoplab_consent") || "null"
 );
 
-if (!consent || consent.accepted !== true) {
+if (!experiment || !consent || consent.accepted !== true) {
     window.location.replace("index.html");
 } else if (existingResult && ![SHOPLAB_VERSION, "shoplab-4.1", "shoplab-4.0-choice-measures", "shoplab-3.9-price-details"].includes(existingResult.studyVersion)) {
     window.location.replace("index.html");
@@ -88,6 +90,11 @@ budgetReasonSelect.addEventListener("change", function() {
 });
 
 surveyForm.addEventListener("submit", async function(event) {
+    if (!experiment) {
+        event.preventDefault();
+        return;
+    }
+
     event.preventDefault();
 
     const submitButton = surveyForm.querySelector(
@@ -137,10 +144,6 @@ surveyForm.addEventListener("submit", async function(event) {
     if (!alreadyCompleted) {
         logEvent("survey_completed");
     }   
-
-    const experiment = JSON.parse(
-        sessionStorage.getItem("shoplab_experiment")
-    );
 
     const preferences = JSON.parse(
         sessionStorage.getItem("shoplab_preferences")
