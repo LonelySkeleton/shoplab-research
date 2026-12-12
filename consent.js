@@ -9,6 +9,7 @@ const declineButton = document.getElementById(
 function clearPreviousSession() {
     const keys = [
         "shoplab_consent",
+        "shoplab_demographics",
         "shoplab_preferences",
         "shoplab_experiment",
         "shoplab_cart",
@@ -40,7 +41,7 @@ consentForm.addEventListener("submit", function(event) {
     const consent = {
         accepted: true,
         acceptedAt: new Date().toISOString(),
-        consentVersion: "draft-v2"
+        consentVersion: "draft-v3"
     };
 
     sessionStorage.setItem(
@@ -48,7 +49,7 @@ consentForm.addEventListener("submit", function(event) {
         JSON.stringify(consent)
     );
 
-    window.location.href = "preferences.html";
+    window.location.href = "demographics.html";
 });
 
 declineButton.addEventListener("click", function() {

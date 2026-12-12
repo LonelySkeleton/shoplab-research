@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ShopLab — О вас</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="demographics.js" defer></script>
+</head>
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <h1>ShopLab</h1>
+        <span>Вводная анкета</span>
+    </div>
+</header>
+
+<main class="container">
+    <section class="questionnaire">
+
+        <h2>О вас и ваших покупках</h2>
+        <p class="subtitle">Ответы помогут описать состав участников исследования. Для каждого вопроса выберите один вариант.</p>
+        <form id="demographics-form">
+            <label for="ageGroup">Сколько вам лет?</label>
+            <select id="ageGroup" name="ageGroup" required>
+                <option value="">Выберите ответ</option>
+                <option>До 18 лет</option>
+                <option>18–24 года</option>
+                <option>25–34 года</option>
+                <option>35–44 года</option>
+                <option>45–54 года</option>
+                <option>55–64 года</option>
+                <option>65 лет и старше</option>
+                <option>Предпочитаю не отвечать</option>
+            </select>
+
+            <label for="gender">Ваш пол</label>
+            <select id="gender" name="gender" required>
+                <option value="">Выберите ответ</option>
+                <option>Женский</option>
+                <option>Мужской</option>
+                <option>Другой</option>
+                <option>Предпочитаю не отвечать</option>
+            </select>
+
+            <label for="occupation">Какой вариант лучше всего описывает вашу текущую занятость?</label>
+            <select id="occupation" name="occupation" required>
+                <option value="">Выберите ответ</option>
+                <option>Учусь</option>
+                <option>Совмещаю учёбу и работу</option>
+                <option>Работаю по найму</option>
+                <option>Работаю на себя</option>
+                <option>В отпуске по уходу за ребёнком</option>
+                <option>Веду домашнее хозяйство</option>
+                <option>Ищу работу</option>
+                <option>На пенсии</option>
+                <option>Другое</option>
+                <option>Предпочитаю не отвечать</option>
+            </select>
+
+            <h3>Покупки в интернете</h3>
+            <p>Учитывайте заказы товаров в интернет-магазинах и на маркетплейсах. Один заказ может включать несколько товаров.</p>
+            <label for="onlineOrderFrequency">Сколько заказов вы оформили в интернете за последние 3 месяца?</label>
+            <select id="onlineOrderFrequency" name="onlineOrderFrequency" required>
+                <option value="">Выберите ответ</option>
+                <option>Ни одного</option>
+                <option data-orders>1–2 заказа</option>
+                <option data-orders>3–5 заказов</option>
+                <option data-orders>6–11 заказов</option>
+                <option data-orders>12–23 заказа</option>
+                <option data-orders>24 заказа и более</option>
+                <option>Не помню</option>
+                <option>Предпочитаю не отвечать</option>
+            </select>
+
+            <label for="onlineShoppingExperience">Как давно вы впервые купили товар в интернете?</label>
+            <select id="onlineShoppingExperience" name="onlineShoppingExperience" required>
+                <option value="">Выберите ответ</option>
+                <option data-never>Пока не покупал(а)</option>
+                <option>Менее 1 года назад</option>
+                <option>От 1 года до менее чем 3 лет назад</option>
+                <option>От 3 до менее чем 5 лет назад</option>
+                <option>5 лет назад или раньше</option>
+                <option>Не помню</option>
+                <option>Предпочитаю не отвечать</option>
+            </select>
+
+            <button type="submit">Перейти к предпочтениям</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

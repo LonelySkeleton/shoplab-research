@@ -245,6 +245,7 @@ surveyForm.addEventListener("submit", async function(event) {
 
     completedData = {
         consent,
+        demographics: JSON.parse(sessionStorage.getItem("shoplab_demographics") || "null"),
         experiment,
         preferences,
         choice,

@@ -5,6 +5,8 @@ const consent = JSON.parse(
 
 if (!consent || consent.accepted !== true) {
     window.location.replace("index.html");
+} else if (consent.consentVersion === "draft-v3" && !sessionStorage.getItem("shoplab_demographics")) {
+    window.location.replace("demographics.html");
 }
 
 const form = document.getElementById("preferences-form");
