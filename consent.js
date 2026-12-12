@@ -5,26 +5,6 @@ const declineButton = document.getElementById(
     "decline-button"
 );
 
-
-function clearPreviousSession() {
-    const keys = [
-        "shoplab_consent",
-        "shoplab_demographics",
-        "shoplab_preferences",
-        "shoplab_experiment",
-        "shoplab_cart",
-        "shoplab_events",
-        "shoplab_result",
-        "shoplab_complete",
-        "shoplab_upload_status"
-    ];
-
-    keys.forEach(function(key) {
-        sessionStorage.removeItem(key);
-    });
-}
-
-
 consentForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
@@ -41,7 +21,7 @@ consentForm.addEventListener("submit", function(event) {
     const consent = {
         accepted: true,
         acceptedAt: new Date().toISOString(),
-        consentVersion: "draft-v3"
+        consentVersion: "draft-v4"
     };
 
     sessionStorage.setItem(
