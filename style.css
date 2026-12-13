@@ -532,3 +532,7 @@ body:has(#products) .store-nav-catalog { border-bottom-color: #d8f56b !important
 .study-intro li + li { margin-top: 5px; }
 .study-intro #consent-form { border-top: 1px solid var(--line); margin-top: 22px; }
 .study-intro #consent-form .consent-option { margin: 20px 0 10px; }
+
+.study-contacts { margin-top: 28px; border-top: 1px solid var(--line); }
+.study-contacts p { margin: 8px 0; }
+.study-contacts a { color: var(--teal-deep); overflow-wrap: anywhere; text-underline-offset: 3px; }
