@@ -56,55 +56,27 @@
                     <option>Сейчас не работаю и не учусь</option>
                 </select>
 
-                <fieldset class="profile-options">
-                    <legend>В каком населённом пункте вы сейчас живёте?</legend>
-                    <p>Если вы живёте в нескольких местах, выберите то, где проводите больше всего времени.</p>
-                    <label>
-                        <input type="radio" name="residenceType" value="Город с населением от 1 млн человек" required>
-                        <span>Город с населением от 1 млн человек</span>
-                    </label>
-                    <label>
-                        <input type="radio" name="residenceType" value="Город с населением менее 1 млн человек" required>
-                        <span>Город с населением менее 1 млн человек</span>
-                    </label>
-                    <label>
-                        <input type="radio" name="residenceType" value="Посёлок, село, деревня или другой населённый пункт" required>
-                        <span>Посёлок, село, деревня или другой населённый пункт</span>
-                    </label>
-                    <label>
-                        <input type="radio" name="residenceType" value="Затрудняюсь определить" required>
-                        <span>Затрудняюсь определить</span>
-                    </label>
-                </fieldset>
+                <label for="residenceType">В каком населённом пункте вы сейчас живёте?</label>
+                <p id="residenceType-hint">Если вы живёте в нескольких местах, выберите то, где проводите больше всего времени.</p>
+                <select id="residenceType" name="residenceType" aria-describedby="residenceType-hint" required>
+                    <option value="">Выберите ответ</option>
+                    <option value="Город с населением от 1 млн человек">Город с населением от 1 млн человек</option>
+                    <option value="Город с населением менее 1 млн человек">Город с населением менее 1 млн человек</option>
+                    <option value="Посёлок, село, деревня или другой населённый пункт">Посёлок, село, деревня или другой населённый пункт</option>
+                    <option value="Затрудняюсь определить">Затрудняюсь определить</option>
+                </select>
 
-                <fieldset class="profile-options">
-                    <legend>Какое описание лучше всего отражает ваше материальное положение за последние три месяца?</legend>
-                    <p>Учитывайте все средства, которыми вы могли пользоваться, включая помощь семьи. К основным расходам относятся, например, жильё, питание, транспорт и лекарства.</p>
-                    <label>
-                        <input type="radio" name="financialSituation" value="Не всегда хватает даже на основные расходы" required>
-                        <span>Не всегда хватает даже на основные расходы</span>
-                    </label>
-                    <label>
-                        <input type="radio" name="financialSituation" value="Хватает только на основные расходы" required>
-                        <span>Хватает только на основные расходы</span>
-                    </label>
-                    <label>
-                        <input type="radio" name="financialSituation" value="После основных расходов иногда остаются деньги на досуг и небольшие покупки" required>
-                        <span>После основных расходов иногда остаются деньги на досуг и небольшие покупки</span>
-                    </label>
-                    <label>
-                        <input type="radio" name="financialSituation" value="Обычно хватает и на досуг, но на крупные покупки приходится долго копить" required>
-                        <span>Обычно хватает и на досуг, но на крупные покупки приходится долго копить</span>
-                    </label>
-                    <label>
-                        <input type="radio" name="financialSituation" value="Хватает на досуг и крупные покупки без долгих накоплений" required>
-                        <span>Хватает на досуг и крупные покупки без долгих накоплений</span>
-                    </label>
-                    <label>
-                        <input type="radio" name="financialSituation" value="Затрудняюсь оценить" required>
-                        <span>Затрудняюсь оценить</span>
-                    </label>
-                </fieldset>
+                <label for="financialSituation">Какое описание лучше всего отражает ваше материальное положение за последние три месяца?</label>
+                <p id="financialSituation-hint">Учитывайте все средства, которыми вы могли пользоваться, включая помощь семьи. К основным расходам относятся, например, жильё, питание, транспорт и лекарства.</p>
+                <select id="financialSituation" name="financialSituation" aria-describedby="financialSituation-hint" required>
+                    <option value="">Выберите ответ</option>
+                    <option value="Не всегда хватает даже на основные расходы">Не всегда хватает даже на основные расходы</option>
+                    <option value="Хватает только на основные расходы">Хватает только на основные расходы</option>
+                    <option value="После основных расходов иногда остаются деньги на досуг и небольшие покупки">После основных расходов иногда остаются деньги на досуг и небольшие покупки</option>
+                    <option value="Обычно хватает и на досуг, но на крупные покупки приходится долго копить">Обычно хватает и на досуг, но на крупные покупки приходится долго копить</option>
+                    <option value="Хватает на досуг и крупные покупки без долгих накоплений">Хватает на досуг и крупные покупки без долгих накоплений</option>
+                    <option value="Затрудняюсь оценить">Затрудняюсь оценить</option>
+                </select>
 
                 <h3>Покупки в интернете</h3>
                 <p>Учитывайте покупки товаров в интернет-магазинах и на маркетплейсах. Если точно не помните, выберите ближайший вариант.</p>

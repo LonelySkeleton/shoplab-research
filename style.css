@@ -512,30 +512,7 @@ body:has(#products) .store-nav-catalog { border-bottom-color: #d8f56b !important
 #cart-price-details .price-breakdown-content[hidden] { display: none; }
 #cart-price-details .price-breakdown-content .cart-price-row:last-child { margin-bottom: 0; }
 
-.questionnaire .profile-options {
-  min-width: 0;
-  border: 0;
-  padding: 0;
-  margin: 24px 0 0;
-}
-.profile-options legend { padding: 0; font-weight: 650; line-height: 1.5; }
-.profile-options p { margin: 8px 0; }
-.questionnaire .profile-options label {
-  display: flex;
-  gap: 12px;
-  margin: 0;
-  padding: 9px 0;
-  font-weight: 400;
-  cursor: pointer;
-}
-.questionnaire .profile-options input {
-  flex: 0 0 18px;
-  width: 18px;
-  height: 18px;
-  margin: 3px 0 0;
-  padding: 0;
-  accent-color: var(--teal);
-}
+.questionnaire select { max-width: 100%; text-overflow: ellipsis; }
 
 .study-info summary {
   cursor: pointer;
