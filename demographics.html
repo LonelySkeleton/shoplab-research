@@ -56,6 +56,56 @@
                     <option>Сейчас не работаю и не учусь</option>
                 </select>
 
+                <fieldset class="profile-options">
+                    <legend>В каком населённом пункте вы сейчас живёте?</legend>
+                    <p>Если вы живёте в нескольких местах, выберите то, где проводите больше всего времени.</p>
+                    <label>
+                        <input type="radio" name="residenceType" value="Город с населением от 1 млн человек" required>
+                        <span>Город с населением от 1 млн человек</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="residenceType" value="Город с населением менее 1 млн человек" required>
+                        <span>Город с населением менее 1 млн человек</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="residenceType" value="Посёлок, село, деревня или другой населённый пункт" required>
+                        <span>Посёлок, село, деревня или другой населённый пункт</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="residenceType" value="Затрудняюсь определить" required>
+                        <span>Затрудняюсь определить</span>
+                    </label>
+                </fieldset>
+
+                <fieldset class="profile-options">
+                    <legend>Какое описание лучше всего отражает ваше материальное положение за последние три месяца?</legend>
+                    <p>Учитывайте все средства, которыми вы могли пользоваться, включая помощь семьи. К основным расходам относятся, например, жильё, питание, транспорт и лекарства.</p>
+                    <label>
+                        <input type="radio" name="financialSituation" value="Не всегда хватает даже на основные расходы" required>
+                        <span>Не всегда хватает даже на основные расходы</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="financialSituation" value="Хватает только на основные расходы" required>
+                        <span>Хватает только на основные расходы</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="financialSituation" value="После основных расходов иногда остаются деньги на досуг и небольшие покупки" required>
+                        <span>После основных расходов иногда остаются деньги на досуг и небольшие покупки</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="financialSituation" value="Обычно хватает и на досуг, но на крупные покупки приходится долго копить" required>
+                        <span>Обычно хватает и на досуг, но на крупные покупки приходится долго копить</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="financialSituation" value="Хватает на досуг и крупные покупки без долгих накоплений" required>
+                        <span>Хватает на досуг и крупные покупки без долгих накоплений</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="financialSituation" value="Затрудняюсь оценить" required>
+                        <span>Затрудняюсь оценить</span>
+                    </label>
+                </fieldset>
+
                 <h3>Покупки в интернете</h3>
                 <p>Учитывайте покупки товаров в интернет-магазинах и на маркетплейсах. Если точно не помните, выберите ближайший вариант.</p>
                 <label for="onlineShoppingExperience">Как давно вы совершили первую покупку в интернете?</label>

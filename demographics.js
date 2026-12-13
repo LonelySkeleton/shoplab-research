@@ -39,6 +39,9 @@ function restoreForm() {
     for (const select of form.querySelectorAll("select")) {
         select.value = previous[select.name] || "";
     }
+    for (const option of form.querySelectorAll('input[type="radio"]')) {
+        option.checked = previous[option.name] === option.value;
+    }
     checkAge();
     updateFrequency();
 }

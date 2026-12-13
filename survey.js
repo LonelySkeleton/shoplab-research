@@ -73,6 +73,12 @@ function downloadResults(data) {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+const demographics = JSON.parse(sessionStorage.getItem("shoplab_demographics") || "null");
+const unplannedFrequency = document.getElementById("unplanned-frequency");
+const neverShoppedOnline = demographics?.onlineShoppingExperience === "Ещё не покупал(а) товары онлайн";
+document.getElementById("unplanned-section").hidden = neverShoppedOnline;
+unplannedFrequency.disabled = neverShoppedOnline;
+
 const budgetReasonSection = document.getElementById("budget-reason-section");
 const budgetReasonSelect = document.getElementById("budget-reason");
 const budgetReasonOther = document.getElementById("budget-reason-other");
@@ -109,6 +115,7 @@ surveyForm.addEventListener("submit", async function(event) {
 }
     const survey = {
         choiceReason: document.getElementById("choice-reason").value.trim(),
+        unplannedPurchaseFrequency: neverShoppedOnline ? null : unplannedFrequency.value,
         generalComment: document.getElementById("general-comment").value.trim() || null,
         difficulty: Number(
             document.getElementById("difficulty").value
@@ -131,7 +138,7 @@ surveyForm.addEventListener("submit", async function(event) {
         budgetExcessReason: exceededBudget ? budgetReasonSelect.value : null,
         budgetExcessReasonOther: exceededBudget && budgetReasonSelect.value === "other"
             ? budgetReasonOther.value.trim() : null,
-        questionnaireVersion: "4.1",
+        questionnaireVersion: "4.2",
         perceivedPressure: Number(
             document.getElementById("pressure").value
         )
@@ -245,7 +252,7 @@ surveyForm.addEventListener("submit", async function(event) {
 
     completedData = {
         consent,
-        demographics: JSON.parse(sessionStorage.getItem("shoplab_demographics") || "null"),
+        demographics,
         experiment,
         preferences,
         choice,
