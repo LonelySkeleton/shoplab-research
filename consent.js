@@ -21,7 +21,7 @@ consentForm.addEventListener("submit", function(event) {
     const consent = {
         accepted: true,
         acceptedAt: new Date().toISOString(),
-        consentVersion: "draft-v7"
+        consentVersion: "draft-v8"
     };
 
     sessionStorage.setItem(

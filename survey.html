@@ -12,11 +12,12 @@
 
     <script src="experiment.js" defer></script>
     <script src="tracking.js" defer></script>
-    <script src="database.js" defer></script>
+    <script src="database.js?v=10" defer></script>
     <script src="products.js" defer></script>
     <script src="pricing.js" defer></script>
     <script src="choice-analysis.js" defer></script>
-    <script src="survey.js" defer></script>
+    <script src="delivery.js?v=10" defer></script>
+    <script src="survey.js?v=10" defer></script>
 </head>
 <body>
 
@@ -159,13 +160,25 @@
             <label for="general-comment">Хотите что-нибудь добавить? Оставьте любой комментарий (необязательно).</label>
             <textarea id="general-comment" rows="3"></textarea>
 
+            <p>После отправки дождитесь подтверждения. До этого момента не закрывайте страницу.</p>
             <button type="submit">
                 Завершить и сохранить результаты
             </button>
 
+            <p id="prepare-error" role="alert"></p>
         </form>
 
         
+        <section id="delivery" class="hidden" aria-labelledby="delivery-title">
+            <h3 id="delivery-title" tabindex="-1">Отправка результатов</h3>
+            <p id="delivery-status" role="status"></p>
+            <p id="backup-state"></p>
+            <p id="delivery-id"></p>
+            <button type="button" id="retry-upload">Повторить отправку</button>
+            <button type="button" id="backup-download" class="secondary-button">Скачать резервную копию</button>
+            <p>Если отправка не подтверждена, сохраните копию до закрытия вкладки. При обращении к исследователю укажите код участника и сообщение об ошибке.</p>
+        </section>
+
         <section id="finish" class="hidden">
 
             <h3>Исследование завершено</h3>
@@ -227,9 +240,9 @@
 
         <section class="study-contacts" aria-labelledby="contact-heading">
             <h3 id="contact-heading">Контакты для связи</h3>
-            <p>Если у вас есть вопросы об исследовании, ниже каналы связи:</p>
+            <p>Если у вас есть вопросы об исследовании, напишите Александре Кулютниковой.</p>
             <p>Telegram — <a href="https://t.me/SadLonelySkeleton" target="_blank" rel="noopener noreferrer">@SadLonelySkeleton</a><br>
-            Электронная почта — <a href="mailto:lonely.skeleton@gmail.com">lonesome.skeleton@gmail.com</a></p>
+            Электронная почта — <a href="mailto:lonely.skeleton@gmail.com">lonely.skeleton@gmail.com</a></p>
         </section>
 
     </section>

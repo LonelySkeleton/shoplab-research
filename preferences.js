@@ -5,7 +5,7 @@ const consent = JSON.parse(
 
 if (!consent || consent.accepted !== true) {
     window.location.replace("index.html");
-} else if (["draft-v3", "draft-v4", "draft-v5", "draft-v6", "draft-v7"].includes(consent.consentVersion) && !sessionStorage.getItem("shoplab_demographics")) {
+} else if (["draft-v3", "draft-v4", "draft-v5", "draft-v6", "draft-v7", "draft-v8"].includes(consent.consentVersion) && !sessionStorage.getItem("shoplab_demographics")) {
     window.location.replace("demographics.html");
 }
 

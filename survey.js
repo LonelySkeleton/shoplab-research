@@ -24,31 +24,42 @@ let completedData = JSON.parse(
 );
 
 
-if (
-    completedData &&
-    sessionStorage.getItem(
-        "shoplab_upload_status"
-    ) === "saved"
-) {
+const delivery = document.getElementById("delivery");
+const retryUpload = document.getElementById("retry-upload");
+const deliveryStatus = document.getElementById("delivery-status");
+let retryDelivery;
+let confirmed = false;
+
+function showDelivery(message, pending) {
     surveyForm.classList.add("hidden");
-
-    document.getElementById("finish")
-        .classList.remove("hidden");
-
-    document.getElementById("survey-intro")
-        .classList.add("hidden");
-
-    const statusMessage =
-        document.getElementById(
-            "save-status-message"
-        );
-
-    if (statusMessage) {
-        statusMessage.textContent =
-            "Результаты уже были успешно сохранены.";
-    }
+    document.getElementById("survey-intro").classList.add("hidden");
+    delivery.classList.remove("hidden");
+    document.getElementById("delivery-title").textContent = pending
+        ? "Отправка результатов" : "Сохранение не подтверждено";
+    deliveryStatus.textContent = message;
+    document.getElementById("delivery-id").textContent = "Код участника — " + completedData.experiment.participantId;
+    retryUpload.disabled = pending;
+    retryUpload.classList.toggle("hidden", pending);
+    document.getElementById("delivery-title").focus?.();
 }
 
+function showConfirmed() {
+    confirmed = true;
+    delivery.classList.add("hidden");
+    surveyForm.classList.add("hidden");
+    document.getElementById("survey-intro").classList.add("hidden");
+    document.getElementById("finish").classList.remove("hidden");
+    document.getElementById("save-status-message").textContent =
+        "Сервер подтвердил отправку результатов. Код участника — " + completedData.experiment.participantId;
+    document.getElementById("finish").scrollIntoView?.();
+}
+
+retryUpload.addEventListener("click", submitCompletedResults);
+document.getElementById("backup-download").addEventListener("click", () => downloadResults(completedData));
+if (completedData && experiment && completedData.experiment.participantId === experiment.participantId) {
+    if (sessionStorage.getItem("shoplab_upload_status") === "saved") showConfirmed();
+    else submitCompletedResults();
+}
 
 function downloadResults(data) {
     const json = JSON.stringify(data, null, 2);
@@ -113,6 +124,7 @@ surveyForm.addEventListener("submit", async function(event) {
         await submitCompletedResults();
         return;
 }
+    try {
     const survey = {
         choiceReason: document.getElementById("choice-reason").value.trim(),
         unplannedPurchaseFrequency: neverShoppedOnline ? null : unplannedFrequency.value,
@@ -149,7 +161,7 @@ surveyForm.addEventListener("submit", async function(event) {
     );
 
     if (!alreadyCompleted) {
-        logEvent("survey_completed");
+        try { logEvent("survey_completed"); } catch { /* Переполнено хранилище */ }
     }   
 
     const preferences = JSON.parse(
@@ -325,76 +337,41 @@ surveyForm.addEventListener("submit", async function(event) {
         completedAt: new Date().toISOString()
     };
 
-    sessionStorage.setItem(
-        "shoplab_complete",
-        JSON.stringify(completedData)
-    );
-
-    const finish = document.getElementById("finish");
-
-    
+    try {
+        sessionStorage.setItem("shoplab_complete", JSON.stringify(completedData));
+    } catch { /* При нехватке места отправляем из памяти. */ }
+    } catch (error) {
+        submitButton.disabled = false;
+        submitButton.textContent = "Повторить отправку";
+        document.getElementById("prepare-error").textContent =
+            "Не удалось подготовить ответы. Не закрывайте анкету. Повторите попытку или свяжитесь с исследователем.";
+        return;
+    }
     await submitCompletedResults();
-
 });
 
-
-async function submitCompletedResults() {
-    const finish = document.getElementById("finish");
-
-    const submitButton = surveyForm.querySelector(
-        'button[type="submit"]'
-    );
-
-    submitButton.disabled = true;
-    submitButton.textContent = "Сохранение...";
-
-    try {
-        await saveToDatabase(completedData);
-
-        sessionStorage.setItem(
-            "shoplab_upload_status",
-            "saved"
-        );
-
-        surveyForm.classList.add("hidden");
-        finish.classList.remove("hidden");
-
-        document.getElementById("survey-intro")
-            .classList.add("hidden");
-
-        const statusMessage =
-            document.getElementById(
-                "save-status-message"
-            );
-
-        if (statusMessage) {
-            statusMessage.textContent =
-                "Результаты успешно отправлены " +
-                "в исследовательскую базу данных.";
-        }
-
-    } catch (error) {
-        console.error("Ошибка сохранения:", error);
-
-        sessionStorage.setItem(
-            "shoplab_upload_status",
-            "failed"
-        );
-
-        alert(
-            "Не удалось подтвердить сохранение " +
-            "результатов. Будет скачана " +
-            "резервная копия."
-        );
-
-        downloadResults(completedData);
-
-        submitButton.disabled = false;
-        submitButton.textContent =
-            "Повторить отправку результатов";
-    }
+function markUpload(status) {
+    try { sessionStorage.setItem("shoplab_upload_status", status); }
+    catch { /* Статус хранилища не меняет ответ сервера. */ }
 }
 
+function submitCompletedResults() {
+    if (confirmed || !completedData) return;
+    if (!retryDelivery) {
+        const stored = ShopDelivery.stash(completedData);
+        document.getElementById("backup-state").textContent = stored
+            ? "Временная копия сохранена. Если связь прервётся, откройте исходную ссылку в том же браузере на этом устройстве."
+            : "Браузер не смог сохранить резервную копию на устройстве. Скачайте её до закрытия страницы.";
+        retryDelivery = ShopDelivery.run(completedData, (text, pending) => {
+            markUpload(pending ? "pending" : "failed");
+            showDelivery(text, pending);
+        }, () => {
+            markUpload("saved");
+            showConfirmed();
+        });
+    }
+    return retryDelivery();
+}
 
 document.getElementById("download-again")
     .addEventListener("click", function() {
