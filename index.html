@@ -10,10 +10,11 @@
 
     <link rel="stylesheet" href="style.css">
     <script src="session.js" defer></script>
-    <script src="consent.js?v=10" defer></script>
-    <script src="database.js?v=10" defer></script>
-    <script src="delivery.js?v=10" defer></script>
-    <script src="recovery.js?v=10" defer></script>
+    <script src="consent.js?v=12.1" defer></script>
+    <script src="backup-config.js?v=12.1" defer></script>
+    <script src="database.js?v=12.1" defer></script>
+    <script src="delivery.js?v=12.1" defer></script>
+    <script src="recovery.js?v=12.1" defer></script>
 </head>
 <body>
 
@@ -56,15 +57,16 @@
             <li>ваши действия на сайте и время принятия решения.</li>
         </ul>
         <p>Каждому участнику присваивается случайный идентификатор. Указывать имя или адрес электронной почты не требуется.</p>
-        <p>Данные сохраняются в исследовательской базе данных Supabase. Полученные результаты будут использоваться исключительно в исследовательских целях.</p>
+        <p>После отправки ответы поступают в базу Supabase. Чтобы ответы не потерялись при сбое, мы также сохраняем их копию в отдельной базе Cloudflare D1. Данные используются только для исследования.</p>
 
-        <p>Чтобы избежать потери данных при перебоях с интернетом, ваши ответы могут временно сохраняться на устройстве до их успешной отправки.</p>
+        <p>Если связь прервётся, копия ответов может остаться в вашем браузере. В течение недели вы можете открыть эту ссылку в том же браузере, и сайт повторит отправку. После подтверждения сайт удалит временную копию с устройства.</p>
         <form id="consent-form">
             <label class="consent-option">
                 <input type="checkbox" id="consent-checkbox" required>
                 Подтверждаю, что мне исполнилось 18 лет. Принимаю условия исследования и добровольно даю согласие на участие в нём, сбор и обработку моих данных.
             </label>
 
+            <p id="setup-warning" role="alert" hidden>Резервное хранилище пока не настроено. Сообщите об этом исследователю.</p>
             <button type="submit">
                 Начать исследование
             </button>

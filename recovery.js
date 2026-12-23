@@ -23,7 +23,7 @@
             try {
                 const saved = JSON.parse(sessionStorage.getItem("shoplab_complete"));
                 if (saved?.experiment?.participantId === data.experiment.participantId)
-                    sessionStorage.setItem("shoplab_upload_status", "saved");
+                    sessionStorage.setItem("shoplab_upload_status", "saved-v12");
             } catch {}
             next();
         });
@@ -32,3 +32,7 @@
     }
     next();
 })();
+if (!backupConfigured()) {
+    document.getElementById("setup-warning").hidden = false;
+    document.querySelector('#consent-form button[type="submit"]').disabled = true;
+}

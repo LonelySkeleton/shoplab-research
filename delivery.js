@@ -30,14 +30,17 @@ const ShopDelivery = (() => {
         let busy = false, finished = false, timer, attempts = 0, transient = true;
         const warning = event => { event.preventDefault(); event.returnValue = ""; };
         const online = () => { if (transient && !busy) retry(); };
+        const resume = () => { if (!document.hidden && !timer && attempts < 4) online(); };
         function cleanup() {
             clearTimeout(timer);
             window.removeEventListener("online", online);
+            document.removeEventListener?.("visibilitychange", resume);
             window.removeEventListener("beforeunload", warning);
         }
         async function send() {
             if (busy || finished) return;
             clearTimeout(timer);
+            timer = null;
             if (navigator.onLine === false) {
                 update("Нет подключения. При восстановлении связи отправка возобновится автоматически.", false);
                 return;
@@ -46,11 +49,11 @@ const ShopDelivery = (() => {
             attempts++;
             update("Отправляем ответы. Попытка " + attempts + " из 4. Дождитесь подтверждения и не закрывайте страницу.", true);
             try {
-                await saveToDatabase(data);
+                var channel = await saveToDatabase(data);
             } catch (e) {
                 busy = false;
-                transient = !e.plain && (!e.status || [408, 429].includes(e.status) || e.status >= 500);
-                const reason = e.status ? "HTTP " + e.status + (e.code ? " (" + e.code + ")" : "") :
+                transient = (!e.status || [408, 429].includes(e.status) || e.status >= 500);
+                const reason = e.status === 200 ? "Не удалось сверить ответы с записью в базе" : e.status ? "HTTP " + e.status + (e.code ? " (" + e.code + ")" : "") :
                     "Сервер не подтвердил получение ответов";
                 if (transient && attempts < 4) {
                     const seconds = e.status === 429 ? 30 : [2, 5, 12][attempts - 1];
@@ -66,7 +69,7 @@ const ShopDelivery = (() => {
             finished = true;
             cleanup();
             try { localStorage.removeItem(key(data)); } catch {}
-            done();
+            done(channel);
         }
         function retry() {
             if (busy || finished) return;
@@ -75,6 +78,7 @@ const ShopDelivery = (() => {
             return send();
         }
         window.addEventListener("online", online);
+        document.addEventListener?.("visibilitychange", resume);
         window.addEventListener("beforeunload", warning);
         return retry;
     }

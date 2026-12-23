@@ -43,21 +43,23 @@ function showDelivery(message, pending) {
     document.getElementById("delivery-title").focus?.();
 }
 
-function showConfirmed() {
+function showConfirmed(channel) {
     confirmed = true;
     delivery.classList.add("hidden");
     surveyForm.classList.add("hidden");
     document.getElementById("survey-intro").classList.add("hidden");
     document.getElementById("finish").classList.remove("hidden");
     document.getElementById("save-status-message").textContent =
-        "Сервер подтвердил отправку результатов. Код участника — " + completedData.experiment.participantId;
+        "Ответы сохранены. Теперь страницу можно закрыть. Код участника — " + completedData.experiment.participantId;
     document.getElementById("finish").scrollIntoView?.();
 }
 
 retryUpload.addEventListener("click", submitCompletedResults);
 document.getElementById("backup-download").addEventListener("click", () => downloadResults(completedData));
 if (completedData && experiment && completedData.experiment.participantId === experiment.participantId) {
-    if (sessionStorage.getItem("shoplab_upload_status") === "saved") showConfirmed();
+    if (sessionStorage.getItem("shoplab_upload_status") === "saved-v12") showConfirmed();
+    else if (sessionStorage.getItem("shoplab_upload_status") === "saved")
+        showDelivery("Предыдущая версия уже отправила ответы. Для сверки с основной базой нажмите «Повторить отправку».", false);
     else submitCompletedResults();
 }
 
@@ -366,7 +368,7 @@ function submitCompletedResults() {
             markUpload(pending ? "pending" : "failed");
             showDelivery(text, pending);
         }, () => {
-            markUpload("saved");
+            markUpload("saved-v12");
             showConfirmed();
         });
     }
